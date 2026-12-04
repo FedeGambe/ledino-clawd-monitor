@@ -1,5 +1,5 @@
 """
-Ledino Claw'd Monitor — simulatore su PC.
+Ledino — simulatore su PC.
 
 Avvia:
   - un piccolo server HTTP locale che riceve gli eventi dal mod led-monitor (hooks/register.ts);

@@ -1,7 +1,7 @@
 """
-Genera icona.ico (collegamento / app): Ledino, la mascotte accesa su una matrice LED.
+Logo v1 (archiviato): genera icona.ico in questa cartella. Ledino, la mascotte accesa su una matrice LED.
 
-    python tool/make_icon.py
+    python brand/v1/make_icon.py
 
 Dai 48 px in su ogni pixel è un LED tondo, con i LED spenti appena visibili
 sul fondo, sopra la mascotte la scritta LEDINO e sotto una barra di consumo
@@ -13,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))   # make_sprites e render stanno in src/
 
 import pygame
@@ -21,7 +21,7 @@ import pygame
 from make_sprites import SHADOW, body, frame
 from render import BG, FG, MASCOT_BODY
 
-OUT = ROOT / "icona.ico"
+OUT = Path(__file__).resolve().parent / "icona.ico"
 OFF_LED = (34, 38, 48)
 SIZES = (256, 128, 64, 48, 32, 24, 16)
 

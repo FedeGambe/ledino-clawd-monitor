@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/img/favicon.svg" width="112" alt="Logo di Ledino"></p>
 
-# Ledino Claw'd Monitor — simulatore del pannello
+# Ledino — simulatore del pannello
 
 Mostra in una finestra cosa stanno facendo le sessioni di Claude Code
 (VS Code, Antigravity, terminale): quante sono, chi lavora, chi ti aspetta,
@@ -25,9 +25,10 @@ avvia.bat          avvio rapido su Windows (crea il venv la prima volta)
 avvia-tray.bat     come avvia.bat, ma direttamente in modalità tray
 avvia.sh           avvio rapido su macOS / Linux
 ANIMAZIONI.md      repo da cui vengono le idee per le animazioni
-icona.ico          icona dell'app (collegamento, menu Start)
+brand/             marchio: guida, versioni del logo, font, archivio v1
+icona.ico          icona dell'app (collegamento, menu Start), logo v2
 tool/
-  make_icon.py     rigenera icona.ico
+  make_logo.py     rigenera logo, cover, icona.ico e brand/
   make_shots.py    rigenera gli screenshot in docs/img/
 requirements.txt
 sprites/           PNG della mascotte (generati)

@@ -11,8 +11,8 @@ gli sprite sono disegnati da zero in `src/make_sprites.py`.
 | [b-barri/clawd-touchbar](https://github.com/b-barri/clawd-touchbar) | Clawd sulla Touch Bar del Mac | risveglio con salto, scene di pausa, ombra a terra | `d152368` |
 | [xixicc186/clawd-emotes-skill](https://github.com/xixicc186/clawd-emotes-skill) | skill con espressioni/emote di Clawd | feste per data con cappello e particelle | `d152368` |
 
-L'icona (`icona.ico`, generata da `tool/make_icon.py`) usa la stessa mascotte
-degli sprite: anche lì nessun file copiato.
+Il logo e l'icona (`icona.ico`, generati da `tool/make_logo.py`) sono Clawd
+con bocca e antenna a pixel, disegnati da zero: anche lì nessun file copiato.
 
 Progetti simili, utili come spunto futuro:
 - [Clawdmeter](https://techcrunch.com/2026/05/14/clawdmeter-turns-your-claude-code-usage-stats-into-a-tiny-desktop-dashboard/): dashboard ESP32-S3 con Clawd che accelera col consumo (vicino al nostro pannello vero).
