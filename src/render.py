@@ -47,6 +47,10 @@ SLEEP_AFTER_S = 40 * 60   # dall'ultimo evento: 10 min "finito" + 30 min di scen
 # si guarda intorno con calma e resta così finché almeno una sessione smette di
 # lavorare; poi torna piccola e, se c'è ancora lavoro, riparte il conto
 ZOOM_AFTER_S = 8
+# Con tanti progetti attivi (non in pausa) lo zoom dura poco, per lasciare vedere la lista
+ZOOM_MANY = 3             # da quante sessioni attive in su
+ZOOM_MANY_S = 12          # durata a schermo pieno (circa un giro di ZOOM_PLAN)
+ZOOM_MANY_REST_S = 30     # attesa minima prima di ripartire
 ZOOM_GROW_S = 0.6         # ingrandimento (e uguale per la riduzione)
 ZOOM_EYES = ("open", "left", "right", "closed", "wink", "happy", "up")  # frame sprites/zoom_<n>.png
 # Sguardi disegnati dal renderer con gli occhi che scivolano: indice -> spostamento (x, y) in px dello sprite.
@@ -570,11 +574,14 @@ class Renderer:
             self.working_since = 0.0
         elif not self.working_since:
             self.working_since = now
-        if self.zoom_t0 and (not pure or self.zoom_ids - working):
-            # Almeno una sessione ha smesso di lavorare: torna piccola, riparte il conto
+        many = sum(s.status != IDLE for s in sessions) >= ZOOM_MANY
+        expired = many and now - self.zoom_t0 >= ZOOM_GROW_S + ZOOM_MANY_S
+        if self.zoom_t0 and (not pure or self.zoom_ids - working or expired):
+            # Almeno una sessione ha smesso di lavorare, o tempo scaduto con tanti progetti: torna piccola, riparte il conto
             self.zoom_t0, self.shrink_at = 0.0, now
             self.working_since = now if overall == WORKING else 0.0
-        if not self.zoom_t0 and pure and self.working_since and now - self.working_since >= ZOOM_AFTER_S:
+        rested = not many or now - self.shrink_at >= ZOOM_MANY_REST_S
+        if not self.zoom_t0 and pure and rested and self.working_since and now - self.working_since >= ZOOM_AFTER_S:
             self.zoom_t0, self.zoom_ids = now, set()
         if self.zoom_t0:
             self.zoom_ids |= working  # chi parte durante lo zoom conta anche lui
