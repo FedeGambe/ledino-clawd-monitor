@@ -10,14 +10,14 @@
    --c1 = colore freddo/secondario della cover (linee, griglia). Versione chiara = scurito per il contrasto, scura = chiaro. --c1 = data-parte="a", --c2 = data-parte="b".
    Fondi scuri (--g*, --bg, --surface) = il colore di fondo della cover, schiarito di pochissimo. Cambia solo le variabili :root. */
 :root{
-  --barra:60px;
+  --barra:60px; --ap:#17121a; --ap-img:url(img/cover_sfondo.svg); --ap-ink:#f7efe6; --ap-em:#ec9573;
   --cover:#17121a;  /* --cover: colore di fondo della cover, usato dai riquadri scuri */
   --g1:#ffffff; --g2:#f6eee2; --g3:#fbfaf7; --bg:#fbfaf7; --surface:#ffffff; --ink:#1c1b19; --ink-2:#44413a; --ink-3:#6b665c; --line:#e6e0d4;
   --c1:#23864a; --c1-ink:#1f7a43; --c2:#d97757; --c2-ink:#b5532f; --argento:#c9bda3;
   --accent:var(--c1-ink); --accent-soft:#e0f0e5; --c2-soft:#f8e3da;
   --grigio:#6b665c; --grigio-linea:#a39c8b;
-  --f-display:Georgia,"Times New Roman",serif;
-  --f-body:"Inter",system-ui,sans-serif;
+  --f-display:"Schibsted Grotesk","Instrument Sans",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,sans-serif;
   --f-data:ui-monospace,Consolas,monospace;
 }
 :root[data-theme="dark"]{
@@ -37,11 +37,11 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; z-index:-
   display:grid; grid-template-columns:minmax(0,1fr); gap:0 48px}
 @media (min-width:1180px){ .impianto{grid-template-columns:230px minmax(0,1fr)} }
 main{min-width:0; max-width:1020px}
-h1,h2{font-family:var(--f-display); line-height:1; text-wrap:balance; margin:0; letter-spacing:-.03em}
+h1,h2{font-family:var(--f-display); line-height:1.05; text-wrap:balance; margin:0; letter-spacing:-.02em}
 h1{font-size:clamp(2.4rem,7vw,5.2rem); font-weight:800}
-h1 em{color:var(--c2); font-style:italic}
-h2{font-size:clamp(1.7rem,3.6vw,2.5rem); font-weight:800; padding-bottom:12px; border-bottom:3px solid var(--ink)}
-h2::before{content:attr(data-n); display:block; font:600 .72rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--argento); margin-bottom:10px}
+h1 em{color:var(--c2); font-style:normal}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem); font-weight:700; padding-bottom:12px; border-bottom:3px solid var(--ink)}
+h2::before{content:attr(data-n); display:block; font:600 .72rem/1 var(--f-data); color:var(--ink-3); margin-bottom:10px}
 .parte-a h2::before{color:var(--c1)} .parte-b h2::before{color:var(--c2)}
 .capitolo{margin-top:56px; padding-bottom:16px}
 .capitolo:first-child{margin-top:0}
@@ -56,7 +56,7 @@ ul{padding-left:22px} li{margin:8px 0}
 
 /* Indice */
 .indice{font-size:.9rem}
-.indice .titolo{font:600 .72rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-bottom:12px}
+.indice .titolo{font:600 .72rem/1 var(--f-data); color:var(--ink-3); margin-bottom:12px}
 .indice ol{list-style:none; margin:0; padding:0}
 .indice li{margin:0 0 4px}
 .indice a{color:var(--ink); text-decoration:none; display:block; padding:4px 0 4px 10px; border-left:2px solid transparent; font:600 .8rem/1.35 var(--f-data); letter-spacing:.02em}
@@ -85,13 +85,13 @@ ul{padding-left:22px} li{margin:8px 0}
 .barra.compatta{background:color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--line)}
 .dove{flex:1; min-width:0; opacity:0; transform:translateY(-6px); transition:opacity .25s, transform .25s; pointer-events:none}
 .barra.compatta .dove{opacity:1; transform:none; pointer-events:auto}
-.dove .progetto{display:block; width:max-content; max-width:100%; font:600 .72rem/1.3 var(--f-data); letter-spacing:.08em; text-transform:uppercase;
+.dove .progetto{display:block; width:max-content; max-width:100%; font:600 .72rem/1.3 var(--f-data);
   color:var(--ink-3); text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .dove .progetto:hover{color:var(--ink)}
 .posizione{font:700 1rem/1.3 var(--f-display); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:relative; padding-left:16px}
 .posizione::before{content:""; position:absolute; left:0; top:.4em; width:.55em; height:.55em; border-radius:50%; background:var(--colore-parte)}
 .azioni{display:flex; gap:8px; flex:none; margin-left:auto}
-.bottone-barra{font:600 .8rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink); background:none; border:1px solid var(--ink); border-radius:999px;
+.bottone-barra{font:600 .8rem/1 var(--f-data); color:var(--ink); background:none; border:1px solid var(--ink); border-radius:999px;
   padding:8px 12px; cursor:pointer; white-space:nowrap}
 .bottone-barra{text-decoration:none; display:inline-flex; align-items:center; gap:8px}
 .bottone-barra:hover{background:var(--ink); color:var(--bg)}
@@ -102,55 +102,39 @@ ul{padding-left:22px} li{margin:8px 0}
 .barra.compatta .avanzamento{opacity:1}
 @media (prefers-reduced-motion: reduce){ .barra,.dove,.avanzamento{transition:none} }
 
-/* INTRO: niente immagine, niente ombre. Occhiello mono con trattino colorato, titolo su una riga da bordo a bordo
-   (il JS in fondo scala il font sulla larghezza; sotto i 44px torna a capo), sottotitolo, tag, riga da 3px. */
-.intro{max-width:1320px; margin:0 auto; padding:calc(var(--barra) + clamp(32px,6vw,88px)) 20px 0}
-.intro-testo{padding-bottom:48px; border-bottom:3px solid var(--ink)}
-.occhiello{display:flex; gap:12px; align-items:center; margin:0 0 24px; font:600 .72rem/1 var(--f-data); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
-.occhiello::before{content:""; flex:none; width:32px; height:3px; background:var(--c2)}
-.intro h1{font-size:clamp(2.4rem,7vw,6rem); line-height:.95; letter-spacing:-.04em; text-wrap:pretty}
-.intro h1.adatta{white-space:nowrap; text-wrap:nowrap}
-.intro .sottotitolo{font-size:clamp(1.05rem,1.6vw,1.25rem); line-height:1.5; color:var(--ink-2); margin:24px 0 0}
-.intro .sottotitolo p{margin:0} .intro .sottotitolo strong{color:var(--ink)}
-.tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:24px}
-.tags span{font:600 .7rem/1 var(--f-data); border:1px solid var(--line); padding:5px 8px; border-radius:999px; color:var(--ink-2)}
-
 /* Tabelle e grafici */
-.tabella{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:6px; background:var(--surface)}
+.tabella{overflow-x:auto; margin:16px 0; border:1px solid var(--line); border-radius:14px; background:var(--surface)}
 table{border-collapse:collapse; width:100%; font-size:.86rem; line-height:1.4}
 th,td{padding:8px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
 tr:last-child td{border-bottom:0}
-th{font:600 .72rem/1.4 var(--f-data); color:var(--ink-3); background:var(--bg); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap}
+th{font:600 .72rem/1.4 var(--f-data); color:var(--ink-3); background:var(--bg); white-space:nowrap}
 tbody tr:hover td{background:color-mix(in srgb, var(--accent-soft) 55%, transparent)}
 .parte-b tbody tr:hover td{background:color-mix(in srgb, var(--c2-soft) 55%, transparent)}
 figure{margin:20px 0 8px; background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px; min-width:0; overflow:hidden}  /* chiaro col tema chiaro, vetro scuro col tema scuro */
-.conclusione{border-left:4px solid var(--c2); background:var(--surface); padding:6px 18px; border-radius:0 6px 6px 0; margin:20px 0}
-footer{margin-top:80px; padding-top:18px; border-top:3px solid var(--ink); font:600 .78rem/1.6 var(--f-data); text-transform:uppercase; letter-spacing:.06em; color:var(--ink-3)}
+.conclusione{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:4px 22px; margin:24px 0}
+footer:not(.piede){margin-top:80px; padding-top:18px; border-top:3px solid var(--ink); font:600 .78rem/1.6 var(--f-data); color:var(--ink-3)}
 footer a{color:inherit} footer a:hover{color:var(--c2)}
 .firma{display:flex; align-items:center; gap:12px; color:var(--ink); text-decoration:none; font:600 .9rem/1 var(--f-data); letter-spacing:.06em}
 .firma:hover{color:var(--c2)}
 
 /* Filtri globali, grafici Plotly, KPI, tabella ordinabile (dall'esempio docs/index.html di bond-etf-target-maturity-analysis) */
 
-.barra-filtri{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:12px 16px; margin-top:32px; border:1px solid var(--line); border-radius:10px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:15}
+.barra-filtri{display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; padding:12px 16px; margin-top:32px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:15}
 @media (min-width:900px){ .barra-filtri{position:sticky; top:calc(var(--barra) + 10px) } }  /* 10px di respiro trasparente sotto la barra */
-.barra-filtri .titolo-filtri{flex:1 0 100%; margin:0; font:600 .72rem/1.3 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+.barra-filtri .titolo-filtri{flex:1 0 100%; margin:0; font:600 .72rem/1.3 var(--f-data); color:var(--ink-2)}
 .barra-filtri .titolo-filtri b{color:var(--c2-ink)}
 .plot{width:100%; height:430px} #g-avg{height:340px}
 @media (max-width:560px){ .plot{height:360px} }
-figure{border-radius:10px; padding:10px 12px 6px}
+figure{border-radius:14px; padding:10px 12px 6px}
 :root[data-theme="dark"] figure{background:#ffffff03; backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); border-color:#ffffff1f}
 .modebar-container{top:6px!important; right:8px!important}
 .modebar{display:flex!important; flex-wrap:nowrap!important; width:auto!important; white-space:nowrap} .modebar-group{display:flex!important; float:none!important; padding-left:4px!important}
-.kpi{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:24px 0}
-.kpi div{background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--c2); border-radius:6px; padding:14px}
-.kpi b{display:block; font:800 1.8rem/1 var(--f-display); letter-spacing:-.03em; margin-bottom:6px}
-.kpi span{font:600 .7rem/1.3 var(--f-data); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3)}
 .filtri{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin:20px 0}
 .gruppo{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
-.gruppo .et{font:600 .68rem/1 var(--f-data); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); margin-right:4px}
+.gruppo .et{font:600 .68rem/1 var(--f-data); color:var(--ink-3); margin-right:4px}
 .gruppo button{font:600 .78rem/1 var(--f-data); color:var(--ink); background:none; border:1px solid var(--line); border-radius:999px; padding:7px 12px; cursor:pointer}
-.gruppo button.on{background:var(--c1); border-color:var(--c1); color:var(--cover)}
+.gruppo button:not(.on):hover{border-color:var(--ink-3)}
+.gruppo button.on{background:var(--ink); border-color:var(--ink); color:var(--bg)}
 select,input[type=search]{font:600 .8rem/1 var(--f-data); color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:8px 10px}
 input[type=search]{min-width:220px; flex:1}
 th[data-k]{cursor:pointer; user-select:none} th[data-k]:hover{color:var(--ink)} th.on::after{content:" ▼"; font-size:.7em} th.on.asc::after{content:" ▲"}
@@ -162,12 +146,10 @@ td.netto{font-weight:700; color:var(--c1-ink)}
 .pager label{margin-left:auto}
 .pager button:disabled{opacity:.35; cursor:default}
 figure svg{display:block; width:100%; height:auto}
-figure text{fill:var(--ink-3); font:11px ui-monospace,Consolas,monospace}
+figure text{fill:var(--ink-3); font:11px var(--f-body)}
 .leg{display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px 12px 10px; font:600 .72rem/1.3 var(--f-data); color:var(--ink-2)}
 .leg i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px}
 .led{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:8px; vertical-align:-1px}
-h3{font:800 1.3rem/1.2 var(--f-display); letter-spacing:-.02em; margin:36px 0 0}
-h3 + p{margin-top:8px}
 .animazioni{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; margin:16px 0 8px}
 figure.anim{margin:0; padding:0; background:var(--surface); display:flex; flex-direction:column}
 .sprite{--s:128px; width:var(--s); height:var(--s); margin:12px auto 4px; image-rendering:pixelated; background-repeat:no-repeat;
@@ -176,18 +158,49 @@ figure.anim:has(.sprite){background:radial-gradient(circle at 50% 45%,#2a1d22,va
 .schermi{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0 8px}
 .schermi figure{margin:0}
 .schermi img{display:block; width:100%; height:auto; image-rendering:pixelated; border-radius:4px}
-.schermi figcaption{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); padding:8px 2px 2px}
+.schermi figcaption{font:600 .72rem/1.3 var(--f-data); color:var(--ink-3); padding:8px 2px 2px}
 @keyframes gioca{to{background-position:calc(var(--n) * var(--s) * -1) 0}}
 @media (prefers-reduced-motion: reduce){ .sprite{animation:none} }
 figure.anim figcaption{padding:8px 12px 12px; text-align:center; color:#efe9dc}
 figure.anim b{display:block; font:700 .95rem/1.2 var(--f-display)}
-figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-transform:uppercase; color:#9a9486}
+figure.anim span{font:600 .72rem/1.3 var(--f-data); color:#9a9486}
 @media (max-width:560px){ .animazioni{grid-template-columns:repeat(2,1fr)} .sprite{--s:96px} }
 @media (max-width:700px){
   .azioni{gap:6px}
   .bottone-barra{padding:7px 10px; letter-spacing:.05em}
   footer{overflow-wrap:anywhere}
 }
+
+/* Apertura: il fondo della cover, titolo a sinistra e soggetto a destra */
+.pagina-larga{position:relative; max-width:1440px; margin:0 auto; padding-inline:var(--margine,20px)}
+.apertura{background:var(--ap) var(--ap-img,none) 50% 50%/cover no-repeat; color:var(--ap-ink); margin-top:var(--barra); overflow:clip}
+.apertura-testo{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:32px clamp(32px,5vw,80px); align-items:center; padding-block:clamp(44px,5.5vw,84px)}
+.apertura h1{font-size:clamp(2.5rem,5.6vw,4.9rem); line-height:1.02; font-weight:700; letter-spacing:-.02em; margin:0}
+.apertura h1 em{color:var(--ap-em)}
+.apertura .sottotitolo{color:inherit; font-size:clamp(1.05rem,1.5vw,1.25rem); line-height:1.5; margin:22px 0 0; max-width:34em}
+.apertura .soggetto{display:block; width:100%; height:auto; max-height:min(52vh,460px); object-fit:contain}
+.bottoni{display:flex; flex-wrap:wrap; gap:12px; margin-top:28px}
+.bottone{display:inline-flex; align-items:center; min-height:44px; padding:0 20px; border-radius:10px; background:var(--ap-ink); color:var(--ap); font-weight:600; text-decoration:none}
+.bottone.altro{background:none; color:var(--ap-ink); box-shadow:inset 0 0 0 1px currentColor}
+.bottone:hover{text-decoration:underline; text-underline-offset:4px} .apertura a:focus-visible{outline-color:var(--ap-ink)}
+.apertura + .impianto{padding-top:56px}
+@media (max-width:860px){ .apertura-testo{grid-template-columns:minmax(0,1fr)} .apertura .soggetto{max-height:260px} }
+
+h3{font:700 1.35rem/1.2 var(--f-display); letter-spacing:-.015em; margin:40px 0 0; text-wrap:balance}
+.numeri{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:28px 0; border-block:1px solid var(--line)}
+.numeri div{padding:18px 20px 18px 0} .numeri div + div{padding-left:20px; border-left:1px solid var(--line)}
+.numeri b{display:block; font:700 1.9rem/1.05 var(--f-display); letter-spacing:-.02em; margin-bottom:8px} .numeri span{display:block; font-size:.92rem; line-height:1.4; color:var(--ink-3)}
+@media (max-width:900px){ .numeri{grid-template-columns:repeat(2,minmax(0,1fr))} .numeri div:nth-child(odd){padding-left:0; border-left:0} .numeri div:nth-child(n+3){border-top:1px solid var(--line)} .numeri b{font-size:1.6rem} }
+.numeri.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* Approfondimenti: il dettaglio, chiuso sotto ogni capitolo */
+.appr{margin-top:28px; border:1px solid var(--line); border-radius:14px; background:var(--surface)} .appr + .appr{margin-top:14px}
+.appr > summary{display:flex; align-items:center; justify-content:space-between; gap:20px; min-height:64px; padding:14px 22px; cursor:pointer; list-style:none; border-radius:14px} .appr > summary::-webkit-details-marker{display:none}
+.appr > summary b{display:block; font-weight:600} .appr > summary small{display:block; font-size:.92rem; line-height:1.45; color:var(--ink-3)}
+.appr > summary:hover b{text-decoration:underline; text-underline-offset:4px} .appr > summary:focus-visible{outline:2px solid var(--c1); outline-offset:2px}
+.appr > summary::after{content:""; flex:none; width:9px; height:9px; margin:-5px 5px 0 0; border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg)} .appr[open] > summary::after{transform:rotate(225deg); margin-top:5px}
+.appr-corpo{padding:4px 22px 22px; border-top:1px solid var(--line)} .appr-corpo > h3:first-child{margin-top:20px}
+@media (max-width:560px){ .appr > summary{padding:14px 16px} .appr-corpo{padding-inline:16px} }
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.theme||"light"}catch{document.documentElement.dataset.theme="light"}</script>
 
@@ -204,11 +217,13 @@ figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-t
   <div class="avanzamento" aria-hidden="true"></div>
 </header>
 
-<section class="intro" id="copertina"><div class="intro-testo">
-    <p class="occhiello">Strumento · Python e mod per Claude Code · 2026</p>
-  <h1>Ledino</h1>
-  <div class="sottotitolo"><p>Tutte le sessioni di Claude Code in un colpo d'occhio: <strong>chi lavora, chi ti aspetta</strong> e a che punto è la todo list, raccontato da una mascotte a LED che cambia colore e costume.</p></div>
-  <div class="tags"><span>Claude Code</span><span>Python</span><span>Pixel art</span><span>LED</span></div>
+<section class="apertura" id="copertina"><div class="pagina-larga apertura-testo">
+  <div>
+    <h1>Ledino</h1>
+    <p class="sottotitolo">Tutte le sessioni di Claude Code in un colpo d'occhio: chi lavora, chi ti aspetta e a che punto è. Lo racconta una mascotte a LED che cambia colore e costume.</p>
+    <div class="bottoni"><a class="bottone" href="#c4">Guarda le animazioni</a><a class="bottone altro" href="https://github.com/FedeGambe/ledino-clawd-monitor">Codice su GitHub</a></div>
+  </div>
+  <img class="soggetto" src="img/cover_soggetto.svg" alt="">
 </div></section>
 
 <div class="impianto">
@@ -219,13 +234,12 @@ figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-t
 <main>
 <section class="capitolo" id="c0" data-titolo="Sintesi" data-parte=""><h2 data-n="Sintesi">In breve</h2>
   <p>Con più sessioni di Claude Code aperte (VS Code, Antigravity, terminale) è facile perdere di vista chi sta lavorando e chi aspetta una risposta. <strong>Ledino</strong> raccoglie gli eventi di tutte le sessioni e li mostra in una finestra, o in un popup nella tray, con una mascotte che cambia colore e costume a seconda di cosa sta succedendo.</p>
-  <div class="kpi">
-    <div><b>3</b><span>display emulati: TFT, LED, Pixoo</span></div>
+  <div class="numeri">
     <div><b>4</b><span>stati: lavora, attende, finito, pausa</span></div>
-    <div><b>8</b><span>costumi, uno per gruppo di tool</span></div>
+    <div><b>8</b><span>costumi, uno per tipo di strumento usato</span></div>
+    <div><b>3</b><span>display emulati: TFT, LED e Pixoo</span></div>
     <div><b>0</b><span>righe da toccare in settings.json</span></div>
   </div>
-  <div class="conclusione"><p>Un mod per Claude Code inoltra gli eventi a un piccolo server locale; il monitor li aggrega per sessione e disegna lo stato. Lo stesso stato è pronto in JSON per un pannello LED vero.</p></div>
 </section>
 
 <section class="capitolo parte-a" id="c1" data-titolo="1. A cosa serve" data-parte="a"><h2 data-n="Capitolo 01">A cosa serve</h2>
@@ -247,7 +261,9 @@ figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-t
 </section>
 
 <section class="capitolo parte-a" id="c2" data-titolo="2. Come funziona" data-parte="a"><h2 data-n="Capitolo 02">Come funziona</h2>
-  <p>Due pezzi, collegati in HTTP solo su <code>127.0.0.1</code>:</p>
+  <p>Un mod dentro Claude Code manda gli eventi a un piccolo programma sul tuo computer, che li raccoglie per sessione e disegna lo stato. Tutto resta sul tuo computer, e se il monitor è chiuso Claude Code non se ne accorge.</p>
+  <details class="appr"><summary><span><b>I pezzi, file per file</b><small>Il mod, il server locale e chi disegna che cosa</small></span></summary><div class="appr-corpo">
+<p>Due pezzi, collegati in HTTP solo su <code>127.0.0.1</code>:</p>
   <div class="tabella"><table>
     <thead><tr><th>Pezzo</th><th>File</th><th>Cosa fa</th></tr></thead>
     <tbody>
@@ -260,6 +276,7 @@ figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-t
     </tbody>
   </table></div>
   <p>Se il monitor è chiuso il mod non fa nulla e Claude Code non ne risente. Se il monitor gira su un altro PC, basta cambiare l'opzione <code>monitor_url</code> del mod da <code>/config</code>.</p>
+</div></details>
 </section>
 
 <section class="capitolo parte-a" id="c3" data-titolo="3. Stati e mascotte" data-parte="a"><h2 data-n="Capitolo 03">Stati e mascotte</h2>
@@ -273,7 +290,8 @@ figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-t
     </tbody>
   </table></div>
   <p>La mascotte mostra lo stato più importante tra tutte le sessioni (attende &gt; lavora &gt; finito &gt; pausa); le altre sessioni attive compaiono come mini-mascotte del loro colore, fino a tre.</p>
-  <ul>
+  <details class="appr"><summary><span><b>Che cosa fa la mascotte, momento per momento</b><small>Costumi, zoom, errori, feste e pause</small></span></summary><div class="appr-corpo">
+<ul>
     <li><strong>Mentre lavora</strong> indossa un costume a seconda del tool: nuvoletta che pensa, terminale (Bash), detective (Read/Grep), pittore (Edit/Write), cowboy (Agent), mago (MCP), giocoliere (todo), meteo (Web).</li>
     <li><strong>Dopo 8 secondi di lavoro</strong> si ingrandisce: schermo arancio con la faccia al centro, in alto l’icona del lavoro e il nome della sessione, in basso i consumi 5h/7g a sinistra e l’orario a destra. Guarda a destra, a sinistra e in su, sbatte gli occhi, riguarda, fa l’occhiolino e ride, da capo, e resta così finché almeno una sessione smette di lavorare, poi torna piccola.</li>
     <li><strong>Un tool fallito</strong> la fa scuotere con gli occhi a X per 4 secondi.</li>
@@ -281,6 +299,8 @@ figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-t
     <li><strong>In PAUSA</strong> alterna una scena ogni 10 secondi (caffè, passeggiata, cuffie, libro, chitarra) e dopo 30 minuti si addormenta.</li>
     <li><strong>Feste</strong> automatiche per data: Natale, Capodanno, Halloween, San Valentino.</li>
   </ul>
+</div></details>
+
   <p>La mascotte è pixel art 32×32 generata da <code>src/make_sprites.py</code>; si può sostituire mettendo propri PNG in <code>sprites/</code>.</p>
 </section>
 
@@ -323,15 +343,19 @@ figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-t
 </section>
 
 <section class="capitolo parte-a" id="c5" data-titolo="5. Avanzamento e limiti" data-parte="a"><h2 data-n="Capitolo 05">Avanzamento e limiti d'uso</h2>
-  <p><strong>Avanzamento.</strong> Deriva dalla todo list interna di Claude Code (<code>TodoWrite</code> oppure <code>TaskCreate</code>/<code>TaskUpdate</code>, a seconda della versione). Sulle richieste brevi senza todo list la barra scorre e basta.</p>
+  <p>La barra segue la todo list interna di Claude Code. In basso ci sono i consumi della finestra di 5 ore e della settimana: verde se stai consumando al ritmo giusto, giallo o rosso se vai troppo in fretta.</p>
+  <details class="appr"><summary><span><b>Come sono calcolati</b><small>Todo list, limiti dell'account e comandi in background</small></span></summary><div class="appr-corpo">
+<p><strong>Avanzamento.</strong> Deriva dalla todo list interna di Claude Code (<code>TodoWrite</code> oppure <code>TaskCreate</code>/<code>TaskUpdate</code>, a seconda della versione). Sulle richieste brevi senza todo list la barra scorre e basta.</p>
   <p><strong>Limiti d'uso.</strong> Il mod li invia come evento <code>RateLimits</code>. Una tacca bianca segna il tempo trascorso della finestra, cioè il ritmo giusto: barra verde se sei sotto la tacca, gialla fino a 15 punti sopra, rossa oltre. I limiti sono dell'account, quindi includono anche l'uso su claude.ai, ma si aggiornano solo quando Claude Code fa una richiesta; con una API key senza abbonamento la riga resta vuota.</p>
   <p><strong>Comandi in background.</strong> Se Claude ha finito ma un comando lanciato in background gira ancora, la sessione resta LAVORA con il costume del terminale finché il comando non termina.</p>
+</div></details>
 </section>
 
 <section class="capitolo parte-a" id="c6" data-titolo="6. Installazione e uso" data-parte="a"><h2 data-n="Capitolo 06">Installazione e uso</h2>
   <p><strong>1. Monitor.</strong> Clona il repo e avvia <code>avvia.bat</code> (Windows) o <code>./avvia.sh</code> (macOS/Linux). La prima volta crea il venv e installa le dipendenze; serve Python 3.10+.</p>
   <p><strong>2. Mod.</strong> Nel prompt di Claude Code: <code>/plugin install led-monitor --marketplace FedeGambe/ledino-clawd-monitor</code>, poi scope utente. Nessun percorso da configurare.</p>
-  <div class="tabella"><table>
+  <details class="appr"><summary><span><b>Modi di avvio e tasti</b><small>Finestra, area di notifica e demo</small></span></summary><div class="appr-corpo">
+<div class="tabella"><table>
     <thead><tr><th>Modo</th><th>Avvio</th><th>Cosa fa</th></tr></thead>
     <tbody>
       <tr><td>Finestra</td><td><code>avvia.bat</code></td><td>finestra normale, tasti 1/2/3 per i profili</td></tr>
@@ -340,6 +364,7 @@ figure.anim span{font:600 .72rem/1.3 var(--f-data); letter-spacing:.06em; text-t
     </tbody>
   </table></div>
   <p>Tasti: <code>1</code> TFT · <code>2</code> LED 64×32 · <code>3</code> Pixoo · <code>+</code>/<code>-</code> o rotellina zoom · <code>D</code> demo · <code>ESC</code> esci.</p>
+</div></details>
 </section>
 
 <section class="capitolo parte-b" id="c7" data-titolo="7. Stato e prossimi passi" data-parte="b"><h2 data-n="Capitolo 07">Stato e prossimi passi</h2>
@@ -390,15 +415,6 @@ $("tema").addEventListener("click", () => {
   r.dataset.theme = scuro ? "light" : "dark";
   try { localStorage.theme = r.dataset.theme } catch {}
 });
-
-// INTRO: titolo su una riga da bordo a bordo; se il font scende sotto i 44px (telefono) torna a capo normale
-const h1 = document.querySelector(".intro h1");
-function adattaTitolo() {
-  h1.classList.add("adatta"); h1.style.fontSize = "100px";
-  const f = 100 * h1.clientWidth / h1.scrollWidth;
-  if (f < 44) { h1.classList.remove("adatta"); h1.style.fontSize = ""; } else h1.style.fontSize = Math.min(f * .8, 150) + "px";  // 80% della larghezza, max 150px
-}
-adattaTitolo(); addEventListener("resize", adattaTitolo); document.fonts?.ready.then(adattaTitolo);
 </script>
 
 </html>
